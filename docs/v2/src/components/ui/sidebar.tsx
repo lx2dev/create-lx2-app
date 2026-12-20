@@ -610,7 +610,11 @@ function SidebarMenuSkeleton({
   const [width, setWidth] = React.useState<string>("60%")
 
   React.useEffect(() => {
-    setWidth(`${Math.floor(Math.random() * 40) + 50}%`)
+    const animationFrame = requestAnimationFrame(() => {
+      setWidth(`${Math.floor(Math.random() * 40) + 50}%`)
+    })
+
+    return () => cancelAnimationFrame(animationFrame)
   }, [])
 
   return (
