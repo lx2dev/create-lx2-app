@@ -59,7 +59,7 @@ jobs:
             A new prerelease is available for testing:
 
             ```sh
-            pnpm create lx2-app@${{ env.BETA_PACKAGE_VERSION }}
+            bun create lx2-app@${{ env.BETA_PACKAGE_VERSION }}
             ```
 
       - name: "Remove the autorelease label once published"

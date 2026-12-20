@@ -4,11 +4,22 @@ description: "Common setup steps for Actions"
 runs:
   using: composite
   steps:
-    - uses: pnpm/action-setup@v4
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version-file: package.json
     - uses: actions/setup-node@v4
       with:
-        node-version: 20
-        cache: "pnpm"
+        node-version: 24
+
+    - uses: actions/cache@v4
+      with:
+        path: ~/.bun/install/cache
+        key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-bun-
 
     - shell: bash
-      run: pnpm install
+      env:
+        # The release workflow commits, which shouldn't trigger the pre-commit hook
+        VP_GIT_HOOKS: 0
+      run: bun install --frozen-lockfile

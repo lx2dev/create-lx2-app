@@ -1,7 +1,7 @@
 // Adapted from create-t3-app.
 
-import fs from "fs"
 import { exec } from "child_process"
+import fs from "fs"
 
 const pkgJsonPath = "cli/package.json"
 try {

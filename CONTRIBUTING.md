@@ -38,17 +38,17 @@ then, clone it to your local machine:
 gh repo clone <your-github-name>/create-lx2-app
 ```
 
-This project uses [pnpm](https://pnpm.io) as its package manager. Install it if
+This project uses [Bun](https://bun.sh) as its package manager. Install it if
 you haven't already:
 
 ```bash
-npm install -g pnpm
+curl -fsSL https://bun.sh/install | bash
 ```
 
 Then, install the project's dependencies:
 
 ```bash
-pnpm install
+bun install
 ```
 
 ### Suggested Branching Strategy
@@ -86,19 +86,19 @@ Now you're all setup and can start implementing your changes.
 
 Here are some useful scripts for when you are developing:
 
-| Command             | Description                                            |
-| ------------------- | ------------------------------------------------------ |
-| `pnpm dev:cli`      | Builds and starts the CLI in watch-mode                |
-| `pnpm dev:docs`     | Starts the development server for the docs with HMR    |
-| `pnpm build`        | Builds all packages                                    |
-| `pnpm build:cli`    | Builds the CLI                                         |
-| `pnpm build:docs`   | Builds the docs                                        |
-| `pnpm lint`         | Lints the code                                         |
-| `pnpm lint:fix`     | Lints the code and fixes any errors                    |
-| `pnpm format`       | Formats the code                                       |
-| `pnpm format:check` | Check the code for formatting                          |
-| `pnpm check`        | Checks the code for typeerrors, formatting and linting |
-| `pnpm typecheck`    | Check the code for typeerrors                          |
+| Command                | Description                                            |
+| ---------------------- | ------------------------------------------------------ |
+| `bun run dev:cli`      | Builds and starts the CLI in watch-mode                |
+| `bun run dev:docs`     | Starts the development server for the docs with HMR    |
+| `bun run build`        | Builds all packages                                    |
+| `bun run build:cli`    | Builds the CLI                                         |
+| `bun run build:docs`   | Builds the docs                                        |
+| `bun run lint`         | Lints the code                                         |
+| `bun run lint:fix`     | Lints the code and fixes any errors                    |
+| `bun run format`       | Formats the code                                       |
+| `bun run format:check` | Check the code for formatting                          |
+| `bun run check`        | Checks the code for typeerrors, formatting and linting |
+| `bun run typecheck`    | Check the code for typeerrors                          |
 
 When making commits, make sure to follow the
 [conventional commit](https://www.conventionalcommits.org/en/v1.0.0/)
@@ -115,7 +115,7 @@ git add <file> && git commit -m "feat/fix/chore/docs: commit message"
 Check that your code follows the project's style guidelines by running:
 
 ```bash
-pnpm check
+bun run check
 ```
 
 If your change should appear in the changelog, i.e. it changes some behavior of
@@ -123,7 +123,7 @@ either the CLI or the outputted application, it must be captured by `changeset`
 which is done by running
 
 ```bash
-pnpm changeset
+bunx changeset
 ```
 
 and filling out the form with the appropriate information.
