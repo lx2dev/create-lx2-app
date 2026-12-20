@@ -15,8 +15,8 @@ To run the documentation site locally, follow these steps:
 ```bash
 git clone https://github.com/lx2dev/create-lx2-app.git
 cd create-lx2-app/docs/v2
-pnpm install
-pnpm dev
+bun install
+bun run dev
 ```
 
 This will start the development server at `http://localhost:3000`.
@@ -25,13 +25,13 @@ This will start the development server at `http://localhost:3000`.
 
 All commands are run from the `docs/v2` directory of the project.
 
-| Command        | Action                                            |
-| -------------- | ------------------------------------------------- |
-| `pnpm install` | Installs dependencies                             |
-| `pnpm dev`     | Starts the development server at `localhost:3000` |
-| `pnpm build`   | Builds the production site to `.next/`            |
-| `pnpm lint`    | Lints the code                                    |
-| `pnpm format`  | Formats the code                                  |
+| Command          | Action                                            |
+| ---------------- | ------------------------------------------------- |
+| `bun install`    | Installs dependencies                             |
+| `bun run dev`    | Starts the development server at `localhost:3000` |
+| `bun run build`  | Builds the production site to `.next/`            |
+| `bun run lint`   | Lints the code                                    |
+| `bun run format` | Formats the code                                  |
 
 ## Contribution Guidelines
 

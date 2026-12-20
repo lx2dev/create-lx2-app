@@ -2,6 +2,14 @@
   "name": "root",
   "version": "0.0.0",
   "description": "The Most Opinionated Way to Build Next.js Apps",
+  "keywords": [
+    "create-lx2-app",
+    "lx2-app",
+    "next.js",
+    "tailwind",
+    "typescript"
+  ],
+  "license": "MIT",
   "author": {
     "name": "Lasse Lammers",
     "email": "lasse@lx2.dev",
@@ -14,23 +22,16 @@
       "url": "https://lx2.dev"
     }
   ],
-  "type": "module",
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/lx2dev/create-lx2-app"
   },
-  "keywords": [
-    "create-lx2-app",
-    "lx2-app",
-    "typescript",
-    "next.js",
-    "tailwind"
+  "workspaces": [
+    "cli",
+    "docs/*",
+    "!deprecated/**"
   ],
-  "engines": {
-    "node": ">=18"
-  },
-  "packageManager": "pnpm@10.27.0",
+  "type": "module",
   "scripts": {
     "dev": "turbo dev",
     "dev:cli": "turbo --filter=create-lx2-app dev",
@@ -47,12 +48,12 @@
     "format:check": "turbo format:check && prettier --check '*.{cjs,json}' --ignore-unknown --no-error-on-unmatched-pattern",
     "check": "turbo lint typecheck format:check && manypkg check",
     "typecheck": "turbo run typecheck",
-    "clean": "turbo clean && rm -rf node_modules .turbo pnpm-lock.yaml",
-    "shadcn": "pnpm run --filter=docsv2 shadcn",
-    "link": "pnpm run --filter=create-lx2-app link",
+    "clean": "turbo clean && rm -rf node_modules .turbo bun.lock",
+    "shadcn": "bun run --cwd docs/v2 shadcn",
+    "link": "bun run --cwd cli link",
     "release": "changeset version",
-    "pub:beta": "cd cli && pnpm run pub:beta",
-    "pub:release": "cd cli && pnpm run pub:release"
+    "pub:beta": "bun run --cwd cli pub:beta",
+    "pub:release": "bun run --cwd cli pub:release"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.5.2",
@@ -72,5 +73,18 @@
     "prettier-plugin-tailwindcss": "^0.7.2",
     "turbo": "^2.7.2",
     "typescript": "^5.9.3"
-  }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "bun@1.5.0",
+  "trustedDependencies": [
+    "@prisma/engines",
+    "bufferutil",
+    "esbuild",
+    "prisma",
+    "sharp",
+    "unrs-resolver",
+    "utf-8-validate"
+  ]
 }

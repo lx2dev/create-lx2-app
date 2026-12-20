@@ -1,4 +1,0 @@
-packages:
-  - "cli"
-  - "docs/*"
-  - "!deprecated/**"
